@@ -1,0 +1,14 @@
+﻿target/
+build/
+.env
+application-local.properties
+.metadata/
+.settings/
+.classpath
+.factorypath
+.project
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

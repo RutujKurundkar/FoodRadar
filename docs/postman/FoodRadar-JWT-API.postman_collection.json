@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "FoodRadar JWT API",
+    "_postman_id": "foodradar-cdac-wjp",
+    "description": "Login with JWT and test FoodGuide REST CRUD. Set baseUrl and token variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": "PASTE_JWT_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "JWT Login (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@foodradar.local\",\n  \"password\": \"ChangeThisAdmin123!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List active guides",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/guides"
+      }
+    },
+    {
+      "name": "Get guide by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/guides/1"
+      }
+    },
+    {
+      "name": "Create guide (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Budget bites in Kharghar\",\n  \"area\": \"Kharghar\",\n  \"category\": \"Budget dining\",\n  \"description\": \"A short guide to comparing nearby budget-friendly places.\",\n  \"active\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/guides"
+      }
+    },
+    {
+      "name": "Update guide (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Kharghar food guide\",\n  \"area\": \"Kharghar\",\n  \"category\": \"Local food\",\n  \"description\": \"Updated editorial guide description.\",\n  \"active\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/guides/1"
+      }
+    },
+    {
+      "name": "Delete guide (Admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/guides/1"
+      }
+    }
+  ]
+}
