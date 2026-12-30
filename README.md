@@ -63,4 +63,13 @@ The two settings `google.places.api-key` and `GOOGLE_MAPS_API_KEY` are both acce
 
 Full names accept letters, spaces and combining marks. Emails must start with an ASCII letter. A case-insensitive lookup and the existing database constraint guard against duplicate registrations.
 
-Type an area and select **Check address**, choose a suggestion, or use **Find places**. Live searches verify the address with Google. **Use My Location** resolves the device position and keeps the original GPS point for restaurant search. Manual edits clear that point. The demo profile only matches the local sample catalog.
+Type an area and select **Check address**, choose a suggestion, or use **Find places**. Live searches verify the address with Google. **Use My Location** resolves the device position and keeps the original GPS point for restaurant search. Manual edits clear that point. The demo profile only matches the local sample catalog. 
+
+## Project Status & Roadmap
+
+- **Current (`backend/`):** Spring Boot, JSP, SQL, JWT REST APIs, and Google Places integration.
+- **Planned (`backend-dotnet/`):** Extending the backend services to .NET.
+
+## Credits
+
+Originally collaborated on in the shared team repository (`sujaltawarecmaug26/FoodRadar`). This repository maintains my standalone version and upcoming .NET extension.
